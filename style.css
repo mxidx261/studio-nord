@@ -262,3 +262,23 @@ main > .wrap > .abschnitt-motiv { margin-block: 0; }
   header nav { width: 100%; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero { position: relative; isolation: isolate; overflow: hidden; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: inherit;
+    animation: studio-bildeinstieg 1.5s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .hero .wrap { animation: studio-texteinstieg .7s ease-out both; }
+}
+@keyframes studio-bildeinstieg {
+  from { transform: scale(1.065); }
+  to { transform: scale(1); }
+}
+@keyframes studio-texteinstieg {
+  from { opacity: .25; transform: translateY(.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
