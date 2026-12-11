@@ -1,0 +1,264 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,600&display=swap');
+:root{color-scheme:dark;--bg:#141616;--panel:#1d2121;--ink:#f7f7f0;--muted:#c0c6c3;--accent:#ff985c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "DM Sans",system-ui,sans-serif}a{color:inherit}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}header,.wrap,footer{max-width:76rem;margin:auto;padding-inline:clamp(1.25rem,5vw,4rem)}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.15rem}nav{display:flex;gap:clamp(.65rem,3vw,2rem);flex-wrap:wrap}nav a,.brand{text-decoration:none}.brand{font-weight:950;letter-spacing:-.04em;font-size:1.45rem}.brand span{color:var(--accent)}.eyebrow{color:var(--accent)}.hero{background:linear-gradient(90deg,#111416 5%,#111416dd 35%,#11141628),url('training.png') 65% center/cover,#222728;min-height: min(41rem,82vh);display:grid;align-items:center}.hero .wrap{width:100%;padding-block:5rem}.eyebrow{font-size:.875rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase}h1,h2,h3,p{margin:0}h1,h2{line-height:.96;letter-spacing:-.06em}h1{font-size:clamp(3.35rem,9vw,8rem);max-width:10ch;text-transform:uppercase;margin-block:.6rem 1rem}h2{font-size:clamp(2.4rem,5vw,4.4rem);margin-block:.45rem 1.4rem}p{max-width:58ch;color:var(--muted)}.hero p{color:var(--ink)}.button,button{display:inline-block;background:var(--accent);color:#24140e;border:0;border-radius:.2rem;padding:.8rem 1.25rem;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}.hero .button{margin-top:1.45rem}section:not(.hero){padding-block:clamp(3rem,8vw,6rem)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}.card{background:var(--panel);padding:1.5rem;border-top:1px solid #755347}.card h3{margin-bottom:.4rem;font-size:1.35rem}.membership{background:#25201e}.price{color:var(--accent);font-size:1.65rem;font-weight:850;margin-top:1rem}form{margin-top:1.5rem;display:flex;align-items:end;gap:1rem;flex-wrap:wrap}label{display:grid;gap:.45rem}select{font:inherit;padding:.75rem;background:var(--panel);color:var(--ink);border:1px solid #88928a;border-radius:.2rem}#ergebnis{margin-top:1rem}footer{padding-block:1.4rem;border-top:1px solid #4d3e38}@media(max-width:40rem){.hero{min-height:31rem;background-position:65% center}.hero p{max-width:26ch}}.brand{display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap}.brand strong{font-weight:950}.barbell {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2rem;
+  flex: none;
+  color: var(--accent);
+}
+.barbell::before {
+  content: "";
+  width: 100%;
+  height: 1.4rem;
+  background: currentColor;
+  clip-path: polygon(0 39%, 8% 39%, 8% 22%, 18% 22%, 18% 0, 30% 0, 30% 42%, 70% 42%, 70% 0, 82% 0, 82% 22%, 92% 22%, 92% 39%, 100% 39%, 100% 61%, 92% 61%, 92% 78%, 82% 78%, 82% 100%, 70% 100%, 70% 58%, 30% 58%, 30% 100%, 18% 100%, 18% 78%, 8% 78%, 8% 61%, 0 61%);
+  transform: rotate(-15deg);
+}
+
+header nav a { font-family: 'Montserrat', system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; font-style: italic; text-transform: uppercase; }
+
+.training-intro{margin-bottom:2.3rem}
+.kurs-titel{font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.15;margin-bottom:.5rem}
+.kurs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.3rem;margin-top:1.35rem}
+.kurs-karte{min-width:0;background:var(--panel);border:1px solid #55443c;border-radius:.45rem;overflow:hidden}
+.kurs-karte[open]{border-color:var(--accent)}
+.kurs-karte summary{list-style:none;cursor:pointer}
+.kurs-karte summary::-webkit-details-marker{display:none}
+.kurs-karte summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.kurs-foto{display:block;position:relative;overflow:hidden;aspect-ratio:3/2;background:#332824}.kurs-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.kurs-kopf{display:grid;gap:.45rem;padding:1.25rem}
+.kurs-kopf strong{font-size:clamp(1.4rem,3vw,2rem);line-height:1.1}
+.kurs-kopf>span{color:var(--muted)}
+.kurs-kopf .kurs-aktion{color:var(--accent);font-weight:750;margin-top:.35rem}
+.kurs-schliessen,.kurs-karte[open] .kurs-oeffnen{display:none}
+.kurs-karte[open] .kurs-schliessen{display:inline}
+.kurs-plan{padding:0 1.25rem 1.15rem}
+.kurs-plan h4{margin:0 0 .45rem}
+.kurs-plan ul{padding:0;margin:0;list-style:none}
+.kurs-plan li{border-top:1px solid #55443c;padding:.8rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.kurs-plan small{display:block;color:var(--muted);font-size:.875rem}
+.kurs-buchen{font-size:.875rem;padding:.45rem .7rem}
+.kurs-buchen[aria-pressed="true"]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kurs-meldung{font-size:.875rem}
+.kurs-meldung:empty{display:none}
+@media(max-width:42rem){.kurs-grid{grid-template-columns:1fr}}
+
+
+.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+.training-karte{min-width:0;background:var(--panel);border:1px solid #55443c;border-radius:.45rem;overflow:hidden}
+.training-foto{display:block;position:relative;overflow:hidden;aspect-ratio:3/2;background:#332824}
+.training-foto img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.training-bildnachweis{margin-top:.7rem;font-size:.875rem}
+.training-inhalt{padding:clamp(1rem,3vw,1.55rem)}
+.training-inhalt h3{margin:0 0 .6rem;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.1}
+.training-inhalt h4{margin:1.25rem 0 .5rem}
+.training-inhalt ol{padding-left:1.35rem;margin:0;color:var(--muted)}
+.training-inhalt li+li{margin-top:.55rem}
+.training-inhalt li::marker,.training-kurslink a{color:var(--accent)}
+.training-inhalt li strong{color:var(--ink)}
+.training-kurslink{margin:1.3rem 0 2.4rem}
+@media(max-width:42rem){.training-grid{grid-template-columns:1fr}}
+
+
+.tarif-leistungen{padding-left:1.15rem;margin:1rem 0 0;color:var(--muted)}
+.tarif-leistungen li+li{margin-top:.4rem}
+.tarif-leistungen li::marker{color:var(--accent)}
+.tarif-premium{border-top-color:var(--accent)}
+
+.tarif-details{margin-top:1rem}
+.tarif-details summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;color:var(--accent);font-weight:750;cursor:pointer;list-style:none}
+.tarif-details summary::-webkit-details-marker{display:none}
+.tarif-details summary::after{content:"";flex:none;width:.55rem;height:.55rem;margin-right:.2rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tarif-details[open] summary::after{transform:rotate(225deg)}
+.tarif-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tarif-details .tarif-leistungen{margin-top:.25rem}
+
+.trainer-portraet {
+  aspect-ratio: 1;
+  width: 100%;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  position: relative;
+  border-radius: .25rem;
+  background: #352b26;
+}
+
+.trainer-portraet img {
+  position: absolute;
+  display: block;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  left: var(--trainer-x, 0%);
+  top: var(--trainer-y, 0%);
+  object-fit: cover;
+}
+
+
+.trainer-grid{margin-top:1.35rem;align-items:start}
+.trainer-details{margin-top:.7rem}
+.trainer-details summary{display:flex;align-items:center;justify-content:space-between;gap:.65rem;min-height:44px;color:var(--accent);cursor:pointer;font-weight:750;list-style:none}
+.trainer-details summary::-webkit-details-marker{display:none}
+.trainer-details summary::after{content:"";flex:none;width:.55rem;height:.55rem;margin-right:.2rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.trainer-details[open] summary::after{transform:rotate(225deg)}
+.trainer-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.trainer-zu,.trainer-details[open] .trainer-auf{display:none}
+.trainer-details[open] .trainer-zu{display:inline}
+.trainer-zeiten{margin-top:.85rem;font-size:.875rem}
+.trainer-buchung{display:grid;align-items:stretch;margin-top:.85rem;gap:.65rem}
+.trainer-buchung input,.trainer-buchung select{min-width:0;width:100%;font:inherit;padding:.6rem;background:var(--panel);color:var(--ink);border:1px solid #88928a;border-radius:.2rem}
+.trainer-buchung button:disabled{opacity:.55;cursor:default}
+.trainer-buchung button[hidden],.trainer-meldung:empty{display:none}
+.trainer-storno{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.trainer-meldung{font-size:.875rem}
+
+
+.abschnitt-motiv {
+  margin-block: clamp(2.5rem, 7vw, 5rem);
+  border-block: 1px solid #55443c;
+}
+.abschnitt-motiv p {
+  color: var(--ink);
+  font-size: clamp(1.75rem, 4vw, 3.2rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  max-width: 24ch;
+}
+.abschnitt-motiv-bild {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: 1.1rem;
+}
+.abschnitt-motiv-spiegel {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.abschnitt-motiv-spiegel figure {
+  grid-column: 2;
+  grid-row: 1;
+}
+.abschnitt-motiv-spiegel p {
+  grid-column: 1;
+  grid-row: 1;
+}
+.abschnitt-motiv figure { margin: 0; min-width: 0; }
+.abschnitt-motiv img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .35rem;
+}
+.abschnitt-motiv figcaption {
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.abschnitt-motiv-text {
+  padding: clamp(1.5rem, 5vw, 3.4rem) clamp(1rem, 5vw, 3rem);
+  background: #25201e;
+  border-inline-start: .2rem solid var(--accent);
+}
+main > .wrap > .abschnitt-motiv { margin-block: 0; }
+@media (max-width: 42rem) {
+  .abschnitt-motiv-bild, .abschnitt-motiv-spiegel { grid-template-columns: 1fr; }
+  .abschnitt-motiv-spiegel figure, .abschnitt-motiv-spiegel p { grid-column: auto; grid-row: auto; }
+}
+
+#training > .abschnitt-motiv { margin-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+.mitgliedschaft-karten {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.85rem, 3vw, 1.5rem);
+}
+.mitgliedschaft-karte {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #55443c;
+  border-radius: .65rem;
+  background: var(--panel);
+}
+.mitgliedschaft-karte.tarif-premium { border: 1px solid var(--accent); }
+.tarif-bild {
+  position: relative;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 16 / 10;
+  isolation: isolate;
+  overflow: hidden;
+  background: #312722;
+}
+.tarif-bild img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.tarif-bild::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #121211 0%, #1212116b 45%, transparent 85%);
+  z-index: -1;
+}
+.tarif-bild h3 {
+  margin: 0;
+  padding: 0 1.2rem .85rem;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.tarif-inhalt { padding: .8rem 1.2rem 1rem; }
+.tarif-inhalt .price {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin-top: 0;
+  color: var(--ink);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.25;
+}
+.tarif-inhalt .price small { color: var(--muted); font-size: .9rem; font-weight: 500; }
+.tarif-inhalt .tarif-details { margin-top: .75rem; border-top: 1px solid #55443c; }
+.tarif-inhalt .tarif-details p { margin-bottom: .6rem; }
+.tarif-quellen { margin-top: .95rem; font-size: .8125rem; }
+@media (max-width: 46rem) {
+  .mitgliedschaft-karten { grid-template-columns: 1fr; }
+  .tarif-bild { aspect-ratio: 16 / 8; }
+}
+
+
+.tarif-inhalt .tarif-details p, .tarif-inhalt .tarif-leistungen { font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.65; }
+
+.brand,.price{font-family:system-ui,sans-serif}
+
+
+@media (min-width: 62rem) {
+  #training .training-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.studio-vorstellung {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  border-block: 1px solid #55443c;
+  padding-block: clamp(1.25rem, 4vw, 2.5rem);
+}
+.studio-vorstellung h2 { margin: 0; }
+.studio-vorstellung p + p { margin-top: .75rem; }
+.studio-vorstellung a { display: inline-block; margin-top: .9rem; color: var(--accent); }
+@media (max-width: 42rem) {
+  .studio-vorstellung { grid-template-columns: 1fr; }
+  header nav { width: 100%; }
+}
+
