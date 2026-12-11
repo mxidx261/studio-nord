@@ -6,20 +6,35 @@
   <meta name="description" content="Studio Nord – Fitnessstudio mit Krafttraining, Kursen und Probetraining.">
   <title>Studio Nord | Fitness und Krafttraining</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="menue.css">
   <script src="script.js" defer></script>
+  <script src="menue.js" defer></script>
   
   
 </head>
 <body>
   <header>
     <a class="brand" href="#start"><span class="barbell" aria-hidden="true"></span><strong>STUDIO<span> NORD</span></strong></a>
-    <nav aria-label="Hauptnavigation">
+    <nav class="desktop-nav" aria-label="Hauptnavigation">
       <a href="#training">Training</a>
       <a href="#mitgliedschaft">Mitgliedschaft</a>
       <a href="#probetraining">Probetraining</a>
       <a href="#ueber-uns">Über uns</a><a href="#kontakt">Kontakt</a>
     </nav>
+    <button type="button" class="menue-oeffnen" id="menue-oeffnen" aria-controls="mobilmenue" aria-expanded="false"><span class="menue-symbol" aria-hidden="true"></span> Menü</button>
   </header>
+  <dialog id="mobilmenue" class="mobilmenue" aria-labelledby="mobilmenue-titel">
+    <div class="mobilmenue-kopf">
+      <h2 id="mobilmenue-titel">Menü</h2>
+      <form method="dialog"><button type="submit" autofocus>Schließen</button></form>
+    </div>
+    <nav aria-label="Mobile Hauptnavigation">
+      <a href="#training">Training</a>
+      <a href="#mitgliedschaft">Mitgliedschaft</a>
+      <a href="#probetraining">Probetraining</a>
+      <a href="#ueber-uns">Über uns</a><a href="#kontakt">Kontakt</a>
+    </nav>
+  </dialog>
   <main id="start">
     <section class="hero" aria-labelledby="titel">
       <div class="wrap">

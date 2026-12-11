@@ -1,0 +1,44 @@
+.menue-oeffnen {
+  display: none;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem .75rem;
+  min-height: 44px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #756156;
+}
+.menue-symbol {
+  width: 1.2rem;
+  height: .85rem;
+  display: inline-block;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat;
+  border-block: 2px solid currentColor;
+}
+.mobilmenue {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(22rem, 90vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: clamp(1rem, 5vw, 1.75rem);
+  border: 0;
+  border-left: 1px solid #756156;
+  background: var(--panel);
+  color: var(--ink);
+}
+.mobilmenue::backdrop { background: rgb(0 0 0 / .65); }
+body:has(.mobilmenue[open]) { overflow: hidden; }
+.mobilmenue-kopf { display:flex; gap: .75rem; align-items:center; justify-content:space-between; }
+.mobilmenue-kopf h2 { font-size: 1.55rem; margin: 0; }
+.mobilmenue-kopf button { min-height: 44px; padding: .45rem .7rem; }
+.mobilmenue nav { display: grid; width: auto; gap: 0; margin-top: 1rem; }
+.mobilmenue nav a { display: block; padding: .8rem 0; border-top: 1px solid #55443c; }
+.mobilmenue nav a:focus-visible { outline-offset: -2px; }
+@media (max-width: 62rem) {
+  .menue-bereit header .desktop-nav { display: none; }
+  .menue-bereit .menue-oeffnen { display: inline-flex; }
+  .menue-bereit header { flex-wrap: nowrap; }
+}
