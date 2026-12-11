@@ -18,7 +18,4 @@ if (menue && menueOeffnen && typeof menue.showModal === "function") {
     if (event.clientX < rect.left || event.clientX > rect.right
       || event.clientY < rect.top || event.clientY > rect.bottom) menue.close();
   });
-  window.matchMedia('(max-width: 62rem)').addEventListener('change', (event) => {
-    if (!event.matches && menue.open) menue.close();
-  });
 }

@@ -37,8 +37,6 @@ body:has(.mobilmenue[open]) { overflow: hidden; }
 .mobilmenue nav { display: grid; width: auto; gap: 0; margin-top: 1rem; }
 .mobilmenue nav a { display: block; padding: .8rem 0; border-top: 1px solid #55443c; }
 .mobilmenue nav a:focus-visible { outline-offset: -2px; }
-@media (max-width: 62rem) {
-  .menue-bereit header .desktop-nav { display: none; }
-  .menue-bereit .menue-oeffnen { display: inline-flex; }
-  .menue-bereit header { flex-wrap: nowrap; }
-}
+.menue-bereit header .desktop-nav { display: none; }
+.menue-bereit .menue-oeffnen { display: inline-flex; }
+.menue-bereit header { flex-wrap: nowrap; }
