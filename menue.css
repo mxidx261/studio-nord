@@ -30,7 +30,7 @@
   color: var(--ink);
 }
 .mobilmenue::backdrop { background: rgb(0 0 0 / .65); }
-body:has(.mobilmenue[open]) { overflow: hidden; }
+body:has(.mobilmenue:modal) { overflow: hidden; }
 .mobilmenue-kopf { display:flex; gap: .75rem; align-items:center; justify-content:space-between; }
 .mobilmenue-kopf h2 { font-size: 1.55rem; margin: 0; }
 .mobilmenue-kopf button { min-height: 44px; padding: .45rem .7rem; }
@@ -40,3 +40,27 @@ body:has(.mobilmenue[open]) { overflow: hidden; }
 .menue-bereit header .desktop-nav { display: none; }
 .menue-bereit .menue-oeffnen { display: inline-flex; }
 .menue-bereit header { flex-wrap: nowrap; }
+
+@media (max-width: 42rem) {
+  .mobilmenue {
+    width: 38vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: .65rem;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    z-index: 20;
+    box-shadow: -.3rem 0 1rem #0005;
+  }
+  .mobilmenue-kopf { flex-direction: column; align-items: flex-start; gap: .45rem; }
+  .mobilmenue-kopf h2 { font-size: 1.15rem; }
+  .mobilmenue-kopf form { margin: 0; }
+  .mobilmenue nav { margin-top: .65rem; }
+  .mobilmenue nav a { min-height: 44px; font-size: .875rem; overflow-wrap: anywhere; }
+}
+@media (max-width: 24rem) {
+  .menue-bereit header { padding-inline: .85rem; gap: .55rem; }
+  .menue-bereit header .brand { font-size: 1.15rem; gap: .45rem; }
+  .menue-bereit header .barbell { width: 1.75rem; }
+  .menue-bereit .menue-oeffnen { padding-inline: .55rem; flex-shrink: 0; }
+}
