@@ -28,9 +28,11 @@
   border-left: 1px solid #756156;
   background: var(--panel);
   color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  z-index: 20;
+  box-shadow: -.3rem 0 1rem #0005;
 }
-.mobilmenue::backdrop { background: rgb(0 0 0 / .65); }
-body:has(.mobilmenue:modal) { overflow: hidden; }
 .mobilmenue-kopf { display:flex; gap: .75rem; align-items:center; justify-content:space-between; }
 .mobilmenue-kopf h2 { font-size: 1.55rem; margin: 0; }
 .mobilmenue-kopf button { min-height: 44px; padding: .45rem .7rem; }
@@ -47,10 +49,6 @@ body:has(.mobilmenue:modal) { overflow: hidden; }
     height: 100vh;
     height: 100dvh;
     padding: .65rem;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    z-index: 20;
-    box-shadow: -.3rem 0 1rem #0005;
   }
   .mobilmenue-kopf { flex-direction: column; align-items: flex-start; gap: .45rem; }
   .mobilmenue-kopf h2 { font-size: 1.15rem; }
@@ -69,9 +67,6 @@ body:has(.mobilmenue:modal) { overflow: hidden; }
   .mobilmenue[open] {
     animation: mobilmenue-einschieben 1000ms cubic-bezier(.45, .05, .25, 1) both;
   }
-  .mobilmenue:modal::backdrop {
-    animation: mobilmenue-hintergrund 220ms ease-out both;
-  }
 }
 
 @keyframes mobilmenue-einschieben {
@@ -79,7 +74,3 @@ body:has(.mobilmenue:modal) { overflow: hidden; }
   to { transform: translateX(0); }
 }
 
-@keyframes mobilmenue-hintergrund {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
