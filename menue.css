@@ -64,3 +64,22 @@ body:has(.mobilmenue:modal) { overflow: hidden; }
   .menue-bereit header .barbell { width: 1.75rem; }
   .menue-bereit .menue-oeffnen { padding-inline: .55rem; flex-shrink: 0; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobilmenue[open] {
+    animation: mobilmenue-einschieben 280ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .mobilmenue:modal::backdrop {
+    animation: mobilmenue-hintergrund 220ms ease-out both;
+  }
+}
+
+@keyframes mobilmenue-einschieben {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes mobilmenue-hintergrund {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
