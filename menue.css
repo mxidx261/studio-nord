@@ -52,7 +52,6 @@
   }
   .mobilmenue-kopf { flex-direction: column; align-items: flex-start; gap: .45rem; }
   .mobilmenue-kopf h2 { font-size: 1.15rem; }
-  .mobilmenue-kopf form { margin: 0; }
   .mobilmenue nav { margin-top: .65rem; }
   .mobilmenue nav a { min-height: 44px; font-size: .875rem; overflow-wrap: anywhere; }
 }

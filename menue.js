@@ -1,26 +1,36 @@
 const menue = document.querySelector('#mobilmenue');
 const menueOeffnen = document.querySelector('#menue-oeffnen');
+const menueSchliessenKnopf = document.querySelector('#menue-schliessen');
 
-if (menue && menueOeffnen && typeof menue.show === 'function') {
+if (menue && menueOeffnen && menueSchliessenKnopf && typeof menue.show === 'function') {
   document.documentElement.classList.add('menue-bereit');
 
-  async function menueSchliessen() {
-    if (!menue.open || menue.classList.contains('menue-schliesst')) return;
+  const ohneAnimation = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let schliessTimeout;
 
-    menue.classList.add('menue-schliesst');
-    const animationen = menue.getAnimations();
-    if (animationen.length) {
-      await Promise.allSettled(animationen.map(animation => animation.finished));
-    }
-
+  function menueSchliessenBeenden() {
+    window.clearTimeout(schliessTimeout);
     menue.close();
     menue.classList.remove('menue-schliesst');
   }
 
-  menue.addEventListener('submit', event => {
-    event.preventDefault();
-    menueSchliessen();
+  function menueSchliessen() {
+    if (!menue.open || menue.classList.contains('menue-schliesst')) return;
+    if (ohneAnimation.matches) {
+      menueSchliessenBeenden();
+      return;
+    }
+
+    menue.classList.add('menue-schliesst');
+    schliessTimeout = window.setTimeout(menueSchliessenBeenden, 1100);
+  }
+
+  menue.addEventListener('animationend', event => {
+    if (event.target === menue && event.animationName === 'mobilmenue-ausschieben') {
+      menueSchliessenBeenden();
+    }
   });
+  menueSchliessenKnopf.addEventListener('click', menueSchliessen);
 
   menueOeffnen.addEventListener('click', () => {
     if (menue.open) {
