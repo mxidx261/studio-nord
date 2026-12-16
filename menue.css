@@ -67,10 +67,18 @@
   .mobilmenue[open] {
     animation: mobilmenue-einschieben 1000ms cubic-bezier(.45, .05, .25, 1) both;
   }
+  .mobilmenue[open].menue-schliesst {
+    animation-name: mobilmenue-ausschieben;
+  }
 }
 
 @keyframes mobilmenue-einschieben {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
+}
+
+@keyframes mobilmenue-ausschieben {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
 }
 
