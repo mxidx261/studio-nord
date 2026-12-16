@@ -67,7 +67,7 @@ body:has(.mobilmenue:modal) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mobilmenue[open] {
-    animation: mobilmenue-einschieben 280ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: mobilmenue-einschieben 1000ms cubic-bezier(.45, .05, .25, 1) both;
   }
   .mobilmenue:modal::backdrop {
     animation: mobilmenue-hintergrund 220ms ease-out both;
